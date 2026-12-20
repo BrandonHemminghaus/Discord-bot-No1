@@ -9,7 +9,7 @@ load_dotenv()
 Token = os.getenv("DISCORD_TOKEN")
 
 Reminder_file = "reminders.json"
-Hangout_file = "List.txt"
+Work_file = "Work.txt"
 
 intents = discord.Intents.default()
 intents.messages = True
@@ -28,20 +28,20 @@ def save_reminders(d):
     with open(Reminder_file, "w") as f:
         json.dump(d, f, indent=2)
 
-#Bot command for noting down the hangout
+#Bot command for noting down the work week
 @bot.command()
 async def note(ctx, date: str, *, text: str):
     #Checks to make sure the date format the user is entering is correct
     try:
-        hangout_time = datetime.fromisoformat(f"{date}")
+        work_time = datetime.fromisoformat(f"{date}")
     except ValueError:
         await ctx.send("Incorrect format. Use !note YYYY-MM-DD message")
         return
     
-    with open(Hangout_file, "a") as h:
-        h.write(hangout_time + text)
+    with open(Work_file, "a") as h:
+        h.write(work_time + text)
     
-    await ctx.send("Hangout noted down")
+    await ctx.send("Work week noted down")
 
 #Bot command for setting the reminder
 @bot.command()
@@ -107,5 +107,9 @@ async def on_message(message):
     #test
     if message.content.startswith('$hello'):
         await message.channel.send('Hello! I am the bingo bot')
+
+    if message.content.startswith('$commands'):
+        with open('Commands.txt') as c:
+            await message.channel.send(c.readlines())
 
 bot.run(Token)
