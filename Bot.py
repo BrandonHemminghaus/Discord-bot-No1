@@ -112,4 +112,6 @@ async def on_message(message):
         with open('Commands.txt') as c:
             await message.channel.send(c.readlines())
 
+    await bot.process_commands(message)
+
 bot.run(Token)
